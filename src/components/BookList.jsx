@@ -1,23 +1,24 @@
 import BookItem from './BookItem';
 
-// ✅ Requirement: Работа со списками - map()
-// ✅ Requirement: Атрибут key - уникальный key
-// ✅ Requirement: Условный рендеринг - отображение по условию
-function BookList({ books, onStatusChange, onDelete }) {
-  // ✅ Условный рендеринг
+function BookList({ books, onEdit, onDelete, onStatusChange }) {
   if (books.length === 0) {
-    return <p className="empty-message">Нет книг. Добавьте первую!</p>;
+    return (
+      <p className="empty-message">
+        Книги не найдены. Измените фильтр или добавьте новую книгу.
+      </p>
+    );
   }
 
   return (
     <div className="book-list">
-      {/* ✅ map() и key */}
+      {/* ✅ Requirement: map() + key - рендер списка книг. */}
       {books.map((book) => (
         <BookItem
           key={book.id}
           book={book}
-          onStatusChange={onStatusChange}
+          onEdit={onEdit}
           onDelete={onDelete}
+          onStatusChange={onStatusChange}
         />
       ))}
     </div>

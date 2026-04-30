@@ -1,39 +1,45 @@
-// ✅ Requirement: Props - передача данных и обработчиков
-// ✅ Requirement: Events - onClick
-// ✅ Requirement: Условный рендеринг - отображение по условию
-function BookItem({ book, onStatusChange, onDelete }) {
-  const statusLabels = {
-    'to-read': '🟡 To-Read',
-    'reading': '🔵 Reading',
-    'finished': '🟢 Finished'
-  };
+const statuses = ['to-read', 'reading', 'finished'];
 
-  const statuses = ['to-read', 'reading', 'finished'];
+const statusLabels = {
+  'to-read': 'Хочу прочитать',
+  reading: 'Читаю',
+  finished: 'Прочитано',
+};
 
+function BookItem({ book, onEdit, onDelete, onStatusChange }) {
   const handleCycleStatus = () => {
     const currentIndex = statuses.indexOf(book.status);
-    const nextIndex = (currentIndex + 1) % statuses.length;
-    onStatusChange(book.id, statuses[nextIndex]);
+    const nextStatus = statuses[(currentIndex + 1) % statuses.length];
+    onStatusChange(book.id, nextStatus);
   };
 
   return (
-    <div className="book-item">
+    <article className="book-item">
       <div className="book-info">
-        <h3 className="book-title">{book.title}</h3>
-        <p className="book-author">{book.author}</p>
-      </div>
-      <div className="book-actions">
         <span className={`status-badge status-${book.status}`}>
           {statusLabels[book.status]}
         </span>
-        <button className="btn btn-small" onClick={handleCycleStatus}>
-          Сменить статус
+        <h3 className="book-title">{book.title}</h3>
+        <p className="book-author">{book.author}</p>
+        <p className="book-meta">{book.pages} стр.</p>
+      </div>
+
+      <div className="book-actions">
+        <button className="btn btn-small" type="button" onClick={handleCycleStatus}>
+          Изменить статус
         </button>
-        <button className="btn btn-danger btn-small" onClick={() => onDelete(book.id)}>
+        <button className="btn btn-small" type="button" onClick={() => onEdit(book)}>
+          Редактировать
+        </button>
+        <button
+          className="btn btn-danger btn-small"
+          type="button"
+          onClick={() => onDelete(book.id)}
+        >
           Удалить
         </button>
       </div>
-    </div>
+    </article>
   );
 }
 

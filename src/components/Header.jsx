@@ -1,4 +1,3 @@
-// ✅ Requirement: Компоненты - разделение интерфейса на несколько компонентов
 function Header({ title, subtitle }) {
   return (
     <header className="header">

@@ -1,32 +1,36 @@
-// ✅ Requirement: Events - onChange
-// ✅ Requirement: Props - передача данных для фильтрации
-function FilterBar({ searchQuery, onSearchChange, statusFilter, onStatusFilterChange }) {
+function FilterBar({
+  searchQuery,
+  onSearchChange,
+  statusFilter,
+  onStatusFilterChange,
+}) {
   return (
-    <div className="filter-bar">
+    <section className="filter-bar" aria-label="Фильтры списка книг">
       <div className="filter-group">
         <label htmlFor="search">Поиск</label>
         <input
-          type="text"
           id="search"
-          placeholder="Поиск по названию или автору..."
+          type="text"
           value={searchQuery}
-          onChange={(e) => onSearchChange(e.target.value)}
+          onChange={(event) => onSearchChange(event.target.value)}
+          placeholder="Название или автор"
         />
       </div>
+
       <div className="filter-group">
-        <label htmlFor="status-filter">Фильтр по статусу</label>
+        <label htmlFor="status-filter">Статус</label>
         <select
           id="status-filter"
           value={statusFilter}
-          onChange={(e) => onStatusFilterChange(e.target.value)}
+          onChange={(event) => onStatusFilterChange(event.target.value)}
         >
           <option value="all">Все</option>
-          <option value="to-read">🟡 To-Read</option>
-          <option value="reading">🔵 Reading</option>
-          <option value="finished">🟢 Finished</option>
+          <option value="to-read">Хочу прочитать</option>
+          <option value="reading">Читаю</option>
+          <option value="finished">Прочитано</option>
         </select>
       </div>
-    </div>
+    </section>
   );
 }
 
